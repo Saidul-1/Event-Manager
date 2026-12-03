@@ -9,8 +9,8 @@ const createEvent = async (req: Request, res: Response) => {
         req.body.user_id = req.currentUser?.id;
         const result = await eventService.createEventInDB(req.body);
 
-        res.status(200).json({
-            status: true,
+        res.status(201).json({
+            success: true,
             message: "Event created successfully",
             data: result.rows[0]
         })
@@ -27,7 +27,7 @@ const getAllEvents = async (req: Request, res: Response) => {
         const result = await eventService.getAllEventsFromDB();
 
         res.status(200).json({
-            status: true,
+            success: true,
             message: "Events retrieved successfully",
             data: result.rows
         })
@@ -48,8 +48,8 @@ const getEventById = async (req: Request, res: Response) => {
         const result = await eventService.getEventByIdFromDB(eventId);
 
         res.status(200).json({
-            status: true,
-            message: "Events retrieved successfully",
+            success: true,
+            message: "Event retrieved successfully",
             data: result
         })
     } catch (error: any) {
@@ -73,7 +73,7 @@ const updateEvent = async (req: Request, res: Response) => {
         const result = await eventService.updateEventInDB(eventId, req.body);
 
         res.status(200).json({
-            status: true,
+            success: true,
             message: "Event updated successfully",
             data: result.rows[0]
         });
@@ -95,7 +95,7 @@ const deleteEvent = async (req: Request, res: Response) => {
         await eventService.deleteEventInDB(eventId, userId);
 
         res.status(200).json({
-            status: true,
+            success: true,
             message: "Event deleted successfully",
             data: null
         });

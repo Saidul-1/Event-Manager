@@ -13,14 +13,14 @@ const bookEvent = async (req: Request, res: Response) => {
         }
         const result = await bookingService.bookEventInDB(attendeeId, eventId, ticketCount);
 
-        res.status(200).json({
-            status: true,
+        res.status(201).json({
+            success: true,
             message: "Tickets booked successfully",
             data: result.rows[0]
         });
     } catch (error: any) {
         res.status(error.statusCode).json({
-            status: false,
+            success: false,
             message: error.message,
             error: error
         });
@@ -33,13 +33,13 @@ const getUserBookings = async (req: Request, res: Response) => {
         const result = await bookingService.getUserBookingsFromDB(userId);
 
         res.status(200).json({
-            status: true,
+            success: true,
             message: "Bookings retrieved successfully",
             data: result.rows
         });
     } catch (error: any) {
         res.status(error.statusCode).json({
-            status: false,
+            success: false,
             message: error.message,
             error: error
         });
@@ -56,13 +56,13 @@ const cancelBooking = async (req: Request, res: Response) => {
         const result = await bookingService.cancelBookingInDB(userId, bookingId);
 
         res.status(200).json({
-            status: true,
+            success: true,
             message: "Booking cancelled successfully",
             data: result.rows[0]
         });
     } catch (error: any) {
         res.status(error.statusCode).json({
-            status: false,
+            success: false,
             message: error.message,
             error: error
         });

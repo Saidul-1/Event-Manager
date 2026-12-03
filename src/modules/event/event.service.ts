@@ -94,6 +94,14 @@ const deleteEventInDB = async(event_id: number, user_id: number) => {
     if(target_event.total_seats !== target_event.available_seats) {
         throw Object.assign(new Error("Event has confirmed bookings"), {'statusCode': 400});
     }
+    const bookingDetails = await pool.query(`
+        SELECT * FROM bookings
+        WHERE event_id=$1 AND status='confirmed'
+    `, [event_id]);
+    if(bookingDetails.rowCount !== 0) {
+        throw Object.assign(new Error("Event has confirmed bookings"), {'statusCode': 400});
+    }
+    
     const result = await pool.query(`
         DELETE FROM events 
         WHERE id=$1

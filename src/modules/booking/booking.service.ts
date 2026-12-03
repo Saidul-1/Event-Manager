@@ -82,7 +82,9 @@ const cancelBookingInDB= async (userId: number, bookingId: number) => {
 
     await pool.query(`
         UPDATE events
-        SET available_seats = available_seats+$1
+        SET 
+            available_seats = available_seats+$1,
+            updated_at = NOW()
         WHERE id=$2
         RETURNING *
     `, [bookingDetails.tickets_booked, bookingDetails.event_id]);

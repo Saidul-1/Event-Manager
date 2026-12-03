@@ -21,7 +21,7 @@ const create_events_table_query = `
         id SERIAL PRIMARY KEY,
         title VARCHAR(100) NOT NULL,
         description TEXT NOT NULL,
-        category VARCHAR(100) CHECK (category IN ('tech', 'music', 'workshop')) NOT NULL,
+        category VARCHAR(100) NOT NULL,
         date TIMESTAMP NOT NULL,
         location VARCHAR(255) NOT NULL,
         total_seats INTEGER CHECK (total_seats > 0),
@@ -37,7 +37,7 @@ const create_events_table_query = `
 const create_bookings_table_query = `
     CREATE TABLE IF NOT EXISTS bookings (
         id SERIAL PRIMARY KEY,
-        event_id INTEGER REFERENCES events(id) NOT NULL,
+        event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
         attendee_id INTEGER REFERENCES users(id) NOT NULL,
 
         tickets_booked INTEGER CHECK (tickets_booked > 0) NOT NULL,
